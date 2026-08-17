@@ -1,0 +1,22 @@
+# ida-pro-mcp-dsh — mrexodia/ida-pro-mcp 的 DeepSeek Harness 适配层。
+#
+# 把原项目的 headless idalib MCP server 挂进 DSH：工具经
+# @deepseek-ai/dsh-mcp-client 注册，模型可见 mcp__idalib__*（decompile /
+# disasm / xrefs_to / idb_open / survey_binary 等 66 个工具），无需 IDA GUI。
+#
+# 前置：pip install ida-pro-mcp（>=2.0.0）并激活 idalib（见 README「依赖」）。
+# 默认用 PATH 上的 idalib-mcp；要指定本地 IDA 安装目录或非 PATH 的 idalib-mcp，
+# 在 profile 的 cordis.patch.yml 用户层覆盖本行（同 id 最后写入者胜）。
+
+- insert:
+    - id: mcp-idalib
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: idalib
+        transport: stdio
+        command: idalib-mcp
+        args:
+          - '--stdio'
+        env:
+          PYTHONUTF8: '1'
+        toolCallTimeoutMs: 600000

@@ -1,0 +1,20 @@
+{
+  "name": "@xilin3/ida-pro-mcp-dsh",
+  "version": "0.1.0",
+  "description": "DSH 适配层：把 mrexodia/ida-pro-mcp 的 headless idalib MCP 一键挂进 DeepSeek Harness（66 个 mcp__idalib__* 逆向工具）。安装：dsh plugin --profile web add \"github:Xilin3/ida-pro-mcp-dsh#main\"",
+  "license": "MIT",
+  "type": "module",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "exports": {
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "cordis.patch.yml",
+    "README.md"
+  ]
+}
